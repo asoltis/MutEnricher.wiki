@@ -1,4 +1,6 @@
 # **MutEnricher Quickstart Guide**
+#### Last updated: January 15, 2018
+
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#requirements-and-installation)
 * [Required inputs](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#required-inputs)
