@@ -9,7 +9,7 @@ MutEnricher is a computational toolset designed to perform somatic mutation enri
 
 ## **Usage guides:**
 1. [Quickstart guide](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide)
-2. Tutorial
+2. [Tutorial](https://github.com/asoltis/MutEnricher/wiki/Tutorial)
 
 ## **Requirements and Installation:**
 
