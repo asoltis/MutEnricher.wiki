@@ -5,6 +5,11 @@
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Tutorial#requirements-and-installation)
 * [Introduction](https://github.com/asoltis/MutEnricher/wiki/Tutorial#introduction)
 * [Inputs](https://github.com/asoltis/MutEnricher/wiki/Tutorial#inputs)
+    * [Genes and non-coding regions](https://github.com/asoltis/MutEnricher/wiki/Tutorial#genes-and-non-coding-regions)
+    * [Somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations)
+    * [Covariate and covariate weight files](https://github.com/asoltis/MutEnricher/wiki/Tutorial#covariate-and-covariate-weight-files)
+* [Run Options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#run-options)
+    * [Coding analysis](https://github.com/asoltis/MutEnricher/wiki/Tutorial#coding-analysis)
 
 ## **Requirements and Installation:**
 
