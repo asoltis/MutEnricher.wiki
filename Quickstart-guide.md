@@ -30,7 +30,7 @@ _Non-coding analysis_:
 
 ### **Output files:**
 
-**See [tutorial](https://github.com/asoltis/MutEnricher/wiki/Tutorial) for detailed descriptions of the output files.**
+**See [output file descriptions page](https://github.com/asoltis/MutEnricher/wiki/Output-file-descriptions) for output file details.**
 
 _Coding analysis_:
 1. [prefix]_gene_enrichments.txt
