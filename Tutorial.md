@@ -11,6 +11,7 @@
 * [Run Options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#run-options)
     * [Coding analysis](https://github.com/asoltis/MutEnricher/wiki/Tutorial#coding-analysis)
     * [Non-coding analysis](https://github.com/asoltis/MutEnricher/wiki/Tutorial#non-coding-analysis)
+    * [Other run options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#other-run-options)
 
 ## **Requirements and Installation:**
 
@@ -273,6 +274,83 @@ annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_
 
 Overall, there are fewer options associated with the non-coding analysis. However, those that are present follow the same structure as in the coding analysis. All background options available for the coding analysis are available here. 
 
+_Non-coding analysis run with "local" background method:_
+
+```bash
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+--use-local 
+--prefix test_local
+```
+
+_Non-coding analysis run with covariate clustering enabled (through pre-computed clusters):_
+
+```bash
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+--precomputed-covars precomputed_apcluster/noncoding.ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY/apcluster_regions 
+--prefix test_precompAP
+```
+
+_Non-coding analysis run with covariate clustering enabled (enable affinity propagation):_
+
+```
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+-c covariates/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.covariates.txt 
+-w covariates/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.covariate_weights.txt 
+--prefix test_APclust 
+-p 10
+```
+
 A few subtle differences when running with covariate clustering:
 * The default behavior is to split the analysis by chromosome. This reduces the problem size and takes advantage of parallelization. This is generally useful, if not necessary, as the  potential space of non-coding regions is much greater than that of coding genes, depending on how the user defines such features. 
 * If using pre-computed covariates, the run procedure is the same as for coding analysis. Be sure to point to the correct clustering output directory (`/path/to/apcluster_regions`) as before. 
+
+### _Other run options_
+The below options apply to both coding and non-coding analysis methods.
+
+**_Mutations used in background calculations:_**
+* `--bg-vars-type` 
+    * Option to control definition of “background.” Options are `all`, which instructs MutEnricher to consider both silent and non-silent mutations during its background estimation procedures (the default). Alternatively, users can adjust this definition by using the `silent` option with this flag, which instructs MutEnricher to only consider silent mutations in the background calculations. 
+
+**_Parallelization:_**
+* `-p` or `--processors` 
+    * Option to set the number of run processors. 
+
+**_Mappable regions filtering:_**
+* `-m` or `--mappable-regions`
+    * Not all regions of the genome are uniquely mappable by most short read based whole genome/exome sequencing technologies. Users can optionally supply a BED file (bgzipped and tabix-indexed) of mappable genomic regions (e.g. based on known callable regions or user-calculated data from protocol benchmarks) that is used to restrict the analysis space. Variants existing only in genic/non-coding regions overlapping these callable regions are considered and the lengths used in the enrichment calculations are adjusted accordingly. 
+
+**_GTF and gene input options (coding analysis):_**
+* `--gene-field`
+    * Explicitly define the field name in the input GTF containing the desired gene IDs. The default is `gene_id`, but users can adjust to suit their needs. NOTE: the format of the IDs in the selected field should be consistent with what was used to annotate the VCF files (e.g. gene symbols). 
+* `-g` or `--gene-list`
+    * Provide a simple text file of gene IDs/symbols to which the coding analysis should be restricted. For instance, this could be a list of genes believed to be expressed in the particular tumor type. Useful for avoiding analysis of non- or lowly-expressed genes, reducing problem size, and reducing multiple hypothesis testing burden. 
+
+**_Covariate clustering:_**
+* `--min-rclust-size`
+    * During covariate clustering, features grouped together are used for background estimation. In some cases, singletons or very small clusters can be generated. In such cases, a local background can be calculated to better estimate this value for features that are more or less “distinct.” This option takes an integer value and tells the programs to calculate a local background for all features belonging to a cluster with fewer than this many members.  
+* `--ap-iters`
+    * This parameter controls the maximum number of affinity propagation iterations. Iterations continue until convergence is attained or after this many iterations are run. In cases where the clustering does not converge, the program will automatically re-run the algorithm with a slightly perturbed value for the self-similarity paramter. This value can be set higher to run more iterations, but is not necessarily recommended (default is 1000). 
+* `--ap-convits`
+    * This parameter sets the number of convergence iterations (i.e. the number of consecutive iterations for which the exemplars remain constant) required before terminating affinity propagation runs (default is 50).
+* `--ap-algorithm`
+    * Choose between one of two implementations of the affinity propagation algorithm: `slow` or `fast`. As the names imply, 'fast' is a faster implementation, but requires more memory for use. The 'slow' version produces the same results with a moderately slower implementation, but uses less memory. 
+
+**_“Hotspots”:_**
+* `-d` or `--hotspot-distance`
+    * Set maximum distance (in base pairs) between two variants for consideration as part of a hotspot. Default value is 50. 
+* `--min-hs-vars`
+    * Minimum number of variants that must be present in a candidate hotspot for statistical testing. Default is 3. 
+
+**_Use only SNPs in analysis:_**
+* `--snps-only`
+    * Set this flag to only consider SNPs in analysis (i.e. skip indels). 
+
+**_Variant blacklist:_**
+* `--blacklist`
+    * Provide a tab-delimited text file with no header containing blacklist variants, i.e. variants that are potential false positives that should not be considered in analysis. The required columns are: 1) chromosome, 2) position (1-based index), 3) reference sequence, 4) alternate. The format of reference/alternate should match that of your input VCFs. **NOTE: this option is only recommended for a small set of variants (e.g. tens to a few hundreds) as large numbers of variants can cause memory issues if using several parallel processors.** In cases where large numbers of variants potentially should be removed, we suggest removing these directly from the input VCFs prior to running the analyses.  
