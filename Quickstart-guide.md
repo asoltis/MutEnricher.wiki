@@ -5,6 +5,7 @@
 * [Output files](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#output-files)
 * [Coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-examples)
 * [Non-coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#non-coding-analysis-examples)
+* [Coding analysis from MAF input](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-from-maf-input)
 
 ## **Requirements and Installation:**
 
@@ -136,3 +137,108 @@ annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt
 Note in the above execution the number of processors is set to a larger value (i.e. `-p 10`) to run parallel operations.
 
 ### Non-coding analysis examples:
+The general run scheme for non-coding analysis is similar to that of coding. A major difference is the requirement of an input BED file with non-coding regions of interest (as opposed to a GTF of gene models for coding analysis). In addition, as the non-coding analysis does not require definitions for silent versus non-silent mutations, no flag or input file is required for such definitions here. 
+
+#### _Basic run using default “global” background mutation rate calculation method:_
+
+```bash
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+--prefix test_global
+```
+
+To view the top recurrently mutated non-coding regions:
+
+`cat test_global_region_WAP_enrichments.txt | cut -f2,3,12 | head`
+```
+region_name     num_mutations   FDR_BH
+TERT    38      2.68e-55
+TP53_2,TP53_3   23      3.75e-25
+ZSCAN5A_2,ZSCAN5A_1,ZSCAN5A_3   3       0.0251
+LY6G6D  5       0.259
+AGPAT3_2        4       0.262
+ZFP92   5       0.271
+PHACTR4_1       5       0.478
+SDC3    5       0.478
+CYP4X1_2        3       0.478
+```
+
+Note the _TERT_ promoter enrichment is expected (and is highly significant). The _TP53_ result in this case is due to an overlapping definition of a TP53 exon with a definition for its promoter (due to varying gene models in the GTF).
+
+Sample output from “hotspot” analysis:
+
+`cat test_global_hotspot.txt | cut -f1,3,10 | head`
+```
+Hotpsot region_name     BH_qval
+chr17:7578555-7578555   TP53_2,TP53_3   2.72e-108
+chr5:1295773-1296014    TERT    2.22e-29
+chr5:1295124-1295288    TERT    1.1e-26
+chr5:1295461-1295611    TERT    6.24e-15
+chr19:56827049-56827058 ZSCAN5A_2,ZSCAN5A_1,ZSCAN5A_3   2.01e-09
+chr5:1295688-1295698    TERT    2.01e-09
+chr6:46049504-46049566  CLIC5_2 3.5e-07
+```
+
+Again, some significant sub-regions (“hotspots”) within the _TERT_ promoter show up as significant. 
+
+#### _Basic run using “local” background mutation rate calculation method:_
+
+```bash
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+--use-local 
+--prefix test_local
+```
+
+#### _Run with covariate clustering enabled (through pre-computed clusters):_
+
+```bash
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+--precomputed-covars precomputed_apcluster/noncoding.ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY/apcluster_regions 
+--prefix test_precompAP 
+```
+
+#### _Run with covariate clustering enabled (enable affinity propagation):_
+
+A subtle differences when running non-coding analysis with covariate clustering:
+The default behavior is to split the analysis by chromosome. This is generally useful, if not necessary, as the  potential space of non-coding regions can be much greater than that of coding genes, depending on how the user defines such features. 
+
+```bash
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+-c covariates/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.covariates.txt 
+-w covariates/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.covariate_weights.txt 
+--prefix test_APclust 
+-p 10
+```
+
+### Coding analysis from MAF input
+MutEnricher can also perform coding analysis from Mutation Annotation Format (MAF) input files ([specification](https://docs.gdc.cancer.gov/Data/File_Formats/MAF_Format/)). For example, the Broad Institute's GDAC Firehose database contains a wide array of somatic mutation data from various cancer studies in MAF format (see https://gdac.broadinstitute.org/). 
+
+Nearly all coding analysis options available for VCF inputs are also available for MAF; however, the local background method is not available as this requires the ability to scan neighboring regions in and outside of the regions of interest – these often are not included in MAF files. 
+
+An example run on a MAF using pre-computed covariate clustering results (e.g. using somatic mutations from GDAC Firehose for a [glioblastoma study](http://gdac.broadinstitute.org/runs/analyses__2016_01_28/reports/cancer/GBM/MutSigNozzleReportCV/GBM-TP.final_analysis_set.maf)) is:
+
+```bash
+python ../mutEnricher.py coding annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz - 
+--maf GBM-TP.final_analysis_set.maf 
+--exome-only 
+--min-clust-size 0 
+--precomputed-covars precomputed_apcluster/coding.ucsc.refFlat.20170829.no_chrMY/all_genes/apcluster_genes 
+-o test_out_maf 
+--prefix GBM
+```
+
+A few notes about this run:
+* The MAF input is supplied with the `--maf` option.
+* Instead of the `vcfs_list.txt` input, a place-holder character (e.g. “-”) is used. With the `--maf` option set this input is ignored, but a value is required for run. 
+* The `--exome-only` flag is set. This tells the program to only cosider exonic regions (as opposed to exonic plus intronic in normal analyses). This is useful when the input data derives from non whole genome sequencing data (e.g. whole exome sequencing). 
+* Setting `--min-clust-size` to 0 is appropriate when using covariate clustering data as anything >0 can require local analysis, which is not available with MAF input. 
+
+During run, you may receive warnings similar to: “`KLRC3 var chr12 10588555_C_C not in gene limits.`” This generally results from mismatches between the gene coordinates described in the input GTF and those defined in the MAF. MutEnricher simply skips such variants. In addition, gene IDs present in the MAF that are not recognized in the input GTF are skipped and written to an output file called `unrecognized_genes.txt`. 
+
