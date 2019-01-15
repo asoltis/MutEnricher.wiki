@@ -12,6 +12,9 @@
     * [Coding analysis](https://github.com/asoltis/MutEnricher/wiki/Tutorial#coding-analysis)
     * [Non-coding analysis](https://github.com/asoltis/MutEnricher/wiki/Tutorial#non-coding-analysis)
     * [Other run options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#other-run-options)
+* [Outputs](https://github.com/asoltis/MutEnricher/wiki/Tutorial#outputs)
+    * [Coding analysis outputs](https://github.com/asoltis/MutEnricher/wiki/Tutorial#coding-analysis-outputs)
+    * [Non-coding analysis outputs](https://github.com/asoltis/MutEnricher/wiki/Tutorial#non-coding-analysis-outputs)
 
 ## **Requirements and Installation:**
 
@@ -354,3 +357,28 @@ The below options apply to both coding and non-coding analysis methods.
 **_Variant blacklist:_**
 * `--blacklist`
     * Provide a tab-delimited text file with no header containing blacklist variants, i.e. variants that are potential false positives that should not be considered in analysis. The required columns are: 1) chromosome, 2) position (1-based index), 3) reference sequence, 4) alternate. The format of reference/alternate should match that of your input VCFs. **NOTE: this option is only recommended for a small set of variants (e.g. tens to a few hundreds) as large numbers of variants can cause memory issues if using several parallel processors.** In cases where large numbers of variants potentially should be removed, we suggest removing these directly from the input VCFs prior to running the analyses.  
+
+## Outputs
+
+**_Detailed explanations of the MutEnricher output files can be found on the [output file descriptions page](https://github.com/asoltis/MutEnricher/wiki/Output-file-descriptions)._**
+
+**_Coding analysis outputs:_**
+
+Five output files are generated from a successful coding analysis run:
+1. [prefix]_gene_enrichments.txt
+2. [prefix]_hotspot.txt
+3. [prefix]_gene_hotspot_Fisher_enrichments.txt
+4. [prefix]_gene_data.pkl
+5. [prefix].log
+
+(1) contains the overall gene significance results, (2) contains the results of the gene hotspot analysis, and (3) contains output combining the p-values from (1) and (2) above (where appropriate). (4) is a python list object containing `Gene` class objects from the coding analysis run, stored as a python pickle object. (5) is a log file containing run info, including set parameters, input files, etc.
+
+**_Non-coding analysis outputs:_**
+
+Four output files are generated from a successful non-coding analysis run:
+1. [prefix]_region_WAP_enrichments.txt
+2. [prefix]_hotspot.txt
+3. [prefix]_region_data.pkl
+4. [prefix].log
+
+(1) contains the combined p-value results from the overall region significance analysis with the weighted average proximity (WAP) procedure. (2) contains the results of the region hotspot analysis. (3) is a python list object containing `Region` class objects from the non-coding analysis run, stored as a python pickle object. (4) is a log file containing run info, including set parameters, input files, etc.
