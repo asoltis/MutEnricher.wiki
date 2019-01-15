@@ -362,7 +362,7 @@ The below options apply to both coding and non-coding analysis methods.
 
 **_Detailed explanations of the MutEnricher output files can be found on the [output file descriptions page](https://github.com/asoltis/MutEnricher/wiki/Output-file-descriptions)._**
 
-**_Coding analysis outputs:_**
+#### _Coding analysis outputs:_
 
 Five output files are generated from a successful coding analysis run:
 1. [prefix]_gene_enrichments.txt
@@ -373,7 +373,7 @@ Five output files are generated from a successful coding analysis run:
 
 (1) contains the overall gene significance results, (2) contains the results of the gene hotspot analysis, and (3) contains output combining the p-values from (1) and (2) above (where appropriate). (4) is a python list object containing `Gene` class objects from the coding analysis run, stored as a python pickle object. (5) is a log file containing run info, including set parameters, input files, etc.
 
-**_Non-coding analysis outputs:_**
+#### _Non-coding analysis outputs:_
 
 Four output files are generated from a successful non-coding analysis run:
 1. [prefix]_region_WAP_enrichments.txt
