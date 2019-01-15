@@ -20,13 +20,13 @@ See [installation guide](https://github.com/asoltis/MutEnricher/wiki#requirement
 ### **Required inputs:**
 _Coding analysis_:
 1. A GTF file containing gene model information, matching the genome used to align DNA sequencing data. This file can be gzip-compressed.
-2. A text file listing paths to somatic VCF files (one per line, no header). This file can optionally include a second column (tab-separated) listing sample names for each VCF file. 
+2. A two-column tab-delimited text file (no header) listing paths to somatic VCF files in the first column and associated sample names in the second.
 
 _NOTE: For the `coding` module, a user can provide a MAF format file as input instead of the VCF files list. An example of such usage is described in the following sections._
 
 _Non-coding analysis_:
 1. A BED-formatted file listing the regions on which the analysis should be run. The first three BED columns are required: chromosome (should match contig names from VCFs), start (0-based), and end (1-based). Optionally, a 4th column providing a name/identifier for the region is also usable for the analysis. This file can be gzip-compressed.
-2. A text file listing paths to somatic VCF files (one per line, no header). This file can optionally include a second column (tab-separated) listing sample names for each VCF file. 
+2. A two-column tab-delimited text file (no header) listing paths to somatic VCF files in the first column and associated sample names in the second.
 
 ### **Output files:**
 
