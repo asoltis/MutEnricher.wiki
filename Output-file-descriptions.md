@@ -1,1 +1,111 @@
-In progress...
+# MutEnricher Output File Descriptions
+
+#### Last updated: January 15, 2018
+
+**Contents:**
+* [Coding analysis output files](https://github.com/asoltis/MutEnricher/wiki/Output-file-descriptions#coding-analysis-output-files)
+* [Non-coding analysis output files](https://github.com/asoltis/MutEnricher/wiki/Output-file-descriptions#non-coding-analysis-output-files)
+
+## Coding analysis output files
+
+#### 1. [prefix]_gene_enrichments.txt
+
+**_Columns:_**
+1. `Gene`: Gene name from GTF.
+2. `coordinates`: Genomic coordinates of gene, from first to last annotated exon.
+3. `num_nonsilent`: Total non-silent mutations in gene across samples.
+4. `num_bg`: Total silent mutations identified within gene coordinates in samples.
+5. `full_length`: Total gene length in basepairs (corresponding to (2)).	
+6. `coding_length': Total length of gene coding domains (e.g. sum of CDS regions in GTF).
+7. `bg_type`: String indicating method used to estimate gene's background rate; one of `global,` `local,` or `clustered_regions.`	
+8. `bg_prob`: Gene background mutation rate used in negative binomial tests. 	
+9. `gene_pval`: Raw p-value of negative binomial test for gene.
+10. `FDR_BH`: Benjamini-Hochberg FDR-corrected p-value for gene.
+11. `num_samples`: Number of samples possessing a non-silent somatic mutation in gene.
+12. `nonsilent_position_counts`: Semi-colon-separated list of genomic positions containing non-silent mutations along with counts; in format [position]_[count].	
+13. `nonsilent_mutation_counts`: Semi-colon-separated list of genomic positions with base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
+14. `samples`: Semi-colon-separated list of sample IDs containing non-silent somatic mutations in gene.
+
+#### 2. [prefix]_hotspot.txt
+
+**_Columns:_**
+1. `Gene`: Gene name from GTF.
+2. `hotpsot`: Genomic coordinates of tested hotspot.
+3. `num_mutations`: Number of non-silent somatic mutations considered in hotspot test.
+4. `hotspot_length`: Length of hotspot window.
+5. `effective_length`: Length of hotspot window adjusted for cohort size (i.e. hotspot length times number of samples).
+6. `bg_type`: String indicating method used to estimate gene's background rate; one of `global,` `local,` or `clustered_regions.`	
+7. `bg_prob`: Background mutation rate used in negative binomial test for hotspot.
+8. `pval`: Raw p-value of negative binomial test for hotspot.
+9. `BH_qval`: Benjamini-Hochberg FDR-corrected p-value for hotspot.
+10. `num_samples`: Number of samples possessing a non-silent somatic mutation in hotspot window.
+11. `position_counts`: Semi-colon-separated list of genomic positions in hotspot containing non-silent mutations, including counts; in format [position]_[count].	
+12. `mutation_counts`: Semi-colon-separated list of genomic positions in hotspot, including base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
+13. `samples`: Semi-colon-separated list of sample IDs containing non-silent somatic mutations in gene.
+
+#### 3. [prefix]_gene_hotspot_Fisher_enrichments.txt
+
+**_Columns:_**
+1. `Gene`: Gene name from GTF.
+2. `coordinates`: Genomic coordinates of gene, from first to last annotated exon.
+3. `num_nonsilent`: Total non-silent mutations in gene across samples.
+4. `num_bg`: Total silent mutations identified within gene coordinates in samples.
+5. `full_length`: Total gene length in basepairs (corresponding to (2)).	
+6. `coding_length': Total length of gene coding domains (e.g. sum of CDS regions in GTF).
+7. `bg_type`: String indicating method used to estimate gene's background rate; one of `global,` `local,` or `clustered_regions.`	
+8. `bg_prob`: Gene background mutation rate used in negative binomial tests. 	
+9. `gene_pval`: Raw p-value of negative binomial test for gene.
+10. `hotspot_pvals`: Semi-colon-separated list of p-values associated with identified gene hotspots (NA if no hotspots found).
+11. `Fisher_pval`: Fisher combined p-value of (9) and (10) values.
+12. `Fisher_FDR`: Benjamini-Hochberg FDR-corrected Fisher p-value.
+13. `num_samples`: Number of samples possessing a non-silent somatic mutation in gene.
+14. `nonsilent_position_counts`: Semi-colon-separated list of genomic positions containing non-silent mutations along with counts; in format [position]_[count].	
+15. `nonsilent_mutation_counts`: Semi-colon-separated list of genomic positions with base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
+16. `samples`: Semi-colon-separated list of sample IDs containing non-silent somatic mutations in gene.
+
+#### 4. [prefix]_gene_data.pkl
+#### 5. [prefix].log
+
+
+## Non-coding analysis output files
+
+#### 1. [prefix]_region_WAP_enrichments.txt
+
+**_Columns:_**
+1. `Region`: Genomic coordinates of region (from input BED file).
+2. `region_name`: Name assigned to region (from 4th column of BED file if present; assigned internally otherwise).
+3. `num_mutations`: Total number of somatic mutations in region across samples.
+4. `length`: Length of region in basepairs. 
+5. `effective_length`: Length of region multiplied by number of samples.
+6. `bg_type`: String indicating method used to estimate region's background rate; one of `global,` `local,` or `clustered_regions.`
+7. `bg_prob`: Region background mutation rate used in negative binomial tests. 	
+8. `region_pval`: Raw p-value from negative binomial test of region.
+9. `WAP`: Statistic from weighted average proximity procedure performed on region.
+10. `WAP_pval`: Permutation p-value of WAP procedure.
+11. `Fisher_pval`: Fisher combined p-value of (8) and (10) values.
+12. `FDR_BH`: Benjamini-Hochberg FDR-corrected Fisher p-value.
+13. `num_samples`: Number of samples possessing a somatic mutation in region.
+14. `position_counts`: Semi-colon-separated list of genomic positions containing somatic mutations along with counts; in format [position]_[count].	
+15. `mutation_counts`: Semi-colon-separated list of genomic positions with base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
+16. `samples`: Semi-colon-separated list of sample IDs containing somatic mutations in region.
+
+#### 2. [prefix]_hotspot.txt
+
+**_Columns:_**
+1. `Hotpsot`: Genomic coordinates of hotspot.
+2. `region`: Genomic coordinates of full region associated with hotspot.
+3. `region_name`: Name assigned to region (from 4th column of BED file if present; assigned internally otherwise).
+4. `num_mutations`: Total number of somatic mutations in region across samples.
+5. `hotspot_length`: Length of hotspot window.
+6. `effective_length`: Length of hotspot window adjusted for cohort size (i.e. hotspot length times number of samples).
+7. `bg_type`: String indicating method used to estimate region's background rate; one of `global,` `local,` or `clustered_regions.`
+8. `bg_prob`: Hotspot background mutation rate used in negative binomial tests. 	
+9. `pval`: Raw p-value of negative binomial test for hotspot.
+10. `BH_qval`: Benjamini-Hochberg FDR-corrected p-value for hotspot.
+11. `num_samples`: Number of samples possessing a somatic mutation in hotspot.
+12. `position_counts`: Semi-colon-separated list of genomic positions containing somatic mutations along with counts; in format [position]_[count].	
+13. `mutation_counts`: Semi-colon-separated list of genomic positions with base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
+14. `samples`: Semi-colon-separated list of sample IDs containing somatic mutations in hotspot.
+
+#### 3. [prefix]_region_data.pkl
+#### 4. [prefix].log
