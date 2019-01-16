@@ -64,8 +64,34 @@
 16. `samples`: Semi-colon-separated list of sample IDs containing non-silent somatic mutations in gene.
 
 #### 4. [prefix]_gene_data.pkl
+
+This is a python pickle object containing the mutation data and calculations used in the enrichment analysis. The file contains a python list of `Gene` class variables, as defined in the coding analysis code. If users are interested in inspecting this information, this file can be loaded in python with:
+
+```bash
+import sys, os, cPickle
+sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
+sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
+
+genes = cPickle.load(open('/path/to/output/example_gene_data.pkl')) # Load gene data pickle file
+```
+
+If a user would like to find information for a particular gene, this information then can be obtained as so:
+
+```
+gene_of_interest = 'KRAS'
+index = None
+for g in genes:
+    if g.name == gene_of_interest:
+        index = g.index
+        break
+kras = genes[index]
+```
+
+The above code extracts the `Gene` object for the gene _KRAS_. The user can now observe internal information associated with this gene. 
+
 #### 5. [prefix].log
 
+Text file containing run information, including MutEnricher version, input files, optional parameter values, and notes about the number of genes/hotspots tested. 
 
 ## Non-coding analysis output files
 
@@ -108,4 +134,31 @@
 14. `samples`: Semi-colon-separated list of sample IDs containing somatic mutations in hotspot.
 
 #### 3. [prefix]_region_data.pkl
+
+This is a python pickle object containing the mutation data and calculations used in the enrichment analysis. The file contains a python list of `Region` class variables, as defined in the non-coding analysis code. If users are interested in inspecting this information, this file can be loaded in python with:
+
+```bash
+import sys, os, cPickle
+sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
+sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
+
+regions = cPickle.load(open('/path/to/output/example_region_data.pkl')) # Load region data pickle file
+```
+
+If a user would like to find information for a particular region, this information then can be obtained as so:
+
+```
+region_of_interest = 'chr5:1295773-1296014'
+index = None
+for r in regions:
+    if r.name == region_of_interest:
+        index = r.index
+        break
+reg = regions[index]
+```
+
+The above code extracts the `Region` object for the defined region. The user can now observe internal information associated with this non-coding region.
+
 #### 4. [prefix].log
+
+Text file containing run information, including MutEnricher version, input files, optional parameter values, and notes about the number of regions/hotspots tested. 
