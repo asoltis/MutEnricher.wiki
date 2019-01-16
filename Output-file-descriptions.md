@@ -10,6 +10,8 @@
 
 #### 1. [prefix]_gene_enrichments.txt
 
+This text file contains the overall gene enrichment results determined by MutEnricher. 
+
 **_Columns:_**
 1. `Gene`: Gene name from GTF.
 2. `coordinates`: Genomic coordinates of gene, from first to last annotated exon.
@@ -28,6 +30,8 @@
 
 #### 2. [prefix]_hotspot.txt
 
+This text file contains the results of the hotspot enrichment procedure.
+
 **_Columns:_**
 1. `Gene`: Gene name from GTF.
 2. `hotpsot`: Genomic coordinates of tested hotspot.
@@ -44,6 +48,8 @@
 13. `samples`: Semi-colon-separated list of sample IDs containing non-silent somatic mutations in gene.
 
 #### 3. [prefix]_gene_hotspot_Fisher_enrichments.txt
+
+This text file contains combined significance results for the overall gene region (1 above) and candidate hotspots (if found, 2 above) using Fisher's method. 
 
 **_Columns:_**
 1. `Gene`: Gene name from GTF.
@@ -97,6 +103,8 @@ Text file containing run information, including MutEnricher version, input files
 
 #### 1. [prefix]_region_WAP_enrichments.txt
 
+This text file contains the combined enrichments results for the overall region (from the negative binomial enrichment procedure) and the weighted average proximity clustering procedure. P-values are combined with Fisher's method.
+
 **_Columns:_**
 1. `Region`: Genomic coordinates of region (from input BED file).
 2. `region_name`: Name assigned to region (from 4th column of BED file if present; assigned internally otherwise).
@@ -116,6 +124,8 @@ Text file containing run information, including MutEnricher version, input files
 16. `samples`: Semi-colon-separated list of sample IDs containing somatic mutations in region.
 
 #### 2. [prefix]_hotspot.txt
+
+This text file contains the results of the hotspot enrichment procedure using negative binomial tests.
 
 **_Columns:_**
 1. `Hotpsot`: Genomic coordinates of hotspot.
