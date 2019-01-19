@@ -240,7 +240,7 @@ annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt
 
 When running coding analysis with covariate clustering, an output directory `apcluster_genes` will be created in the main output directory and houses the covariate information. This path can be supplied in subsequent runs. 
 
-**An additional feature of the coding analysis code is the ability to accept MAF format files.** Typically, such files are generated from experiments of somatic variation using whole exome sequencing. To supply a MAF file (e.g. `mutations.maf`), the user should use the `--use-maf` option and supply a place-holder character (e.g. -) for the VCF file list input:
+**An additional feature of the coding analysis code is the ability to accept MAF format files.** Typically, such files are generated from experiments of somatic variation using whole exome sequencing. To supply a MAF file (e.g. `mutations.maf`), the user should use the `--maf` option and supply a place-holder character (e.g. -) for the VCF file list input:
 
 ```bash
 python ../mutEnricher.py coding 
