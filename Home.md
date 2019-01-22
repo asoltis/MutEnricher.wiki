@@ -15,15 +15,15 @@ MutEnricher is a computational toolset designed to perform somatic mutation enri
 
 ### _Python packages_:
 
-This software has been explicitly tested with Python versions 2.7.12 and 2.7.13, though compatibility with versions >= 2.7 is expected. Compatibility with Python versions > 3 has not been examined, but may be considered for future releases. Compatibility with versions < 2.7 is likely possible, though untested. The library argparse (https://pypi.python.org/pypi/argparse), which is part of the standard Python library for versions >= 2.7, must be installed (in addition to the modules described below) if attempting use with versions < 2.7. Other packages and/or updates may also be necessary when running with older versions.
+This software has been explicitly tested with Python versions 2.7.12 and 2.7.13, though compatibility with versions >= 2.7 is expected. Compatibility with Python versions > 3 has not been examined, but may be considered for future releases. Compatibility with versions < 2.7 is likely possible, though untested. The library [argparse](https://pypi.python.org/pypi/argparse), which is part of the standard Python library for versions >= 2.7, must be installed (in addition to the modules described below) if attempting use with versions < 2.7. Other packages and/or updates may also be necessary when running with older versions.
 
 Beyond the basic standard Python library, several easily accessible Python packages must be installed (if not already present) for successful execution (some version restrictions noted):
 
-* NumPy (http://www.numpy.org/)
-* SciPy (https://scipy.org/) 
-* Cython (http://docs.cython.org/en/latest/src/quickstart/install.html)
-* cyvcf2 (http://brentp.github.io/cyvcf2/) 
-* pysam (>=0.8.1, tested with >= 0.10.0) (http://pysam.readthedocs.io/en/latest/)
+* [NumPy](http://www.numpy.org/)
+* [SciPy](https://scipy.org/) 
+* [Cython](http://docs.cython.org/en/latest/src/quickstart/install.html)
+* [cyvcf2](http://brentp.github.io/cyvcf2/) 
+* [pysam](http://pysam.readthedocs.io/en/latest/) (>=0.8.1, tested with >= 0.10.0) 
 
 The easiest way to obtain these additional packages is to use the Python package manager pip. Python versions >= 2.7.9 include pip by default; otherwise, this package can be installed separately on your system (https://pip.pypa.io/en/stable/installing/). 
 
