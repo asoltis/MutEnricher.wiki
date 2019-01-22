@@ -20,3 +20,17 @@
 
 ### Non-coding analysis
 
+## Background mutation rates
+
+### Global
+
+### Local
+
+### Covariate clustered
+
+## Statistical tests
+
+### Overall genes and regions
+
+### "Hotspots"
+
