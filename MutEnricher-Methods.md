@@ -1,6 +1,6 @@
 # MutEnricher Methods Description
 ### Contents
-* Introduction
+* [Introduction](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#introduction)
 * Analysis units
     * Coding analysis
     * Non-coding analysis
