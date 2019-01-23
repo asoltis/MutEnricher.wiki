@@ -2,7 +2,7 @@
 ### Contents
 * [Introduction](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#introduction)
 * [Features and somatic mutations](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#features-and-somatic-mutations)
-* [Statistical testing](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#statistical-tests)
+* [Statistical testing](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#statistical-testing)
 * [Background mutation rates](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#background-mutation-rates)
     * [Global](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#global)
     * [Local](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#local)
