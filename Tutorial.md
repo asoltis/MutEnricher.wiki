@@ -1,5 +1,5 @@
 # **MutEnricher Tutorial**
-#### Last updated: January 15, 2018
+#### Last updated: February 12, 2019
 
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Tutorial#requirements-and-installation)
@@ -349,6 +349,8 @@ The below options apply to both coding and non-coding analysis methods.
     * Set maximum distance (in base pairs) between two variants for consideration as part of a hotspot. Default value is 50. 
 * `--min-hs-vars`
     * Minimum number of variants that must be present in a candidate hotspot for statistical testing. Default is 3. 
+* `--min-hs-samps`
+    * Minimum number of samples that must contain a somatic mutation in candidate hotspot region for statistical testing. Default is 2. 
 
 **_Use only SNPs in analysis:_**
 * `--snps-only`
