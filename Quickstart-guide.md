@@ -1,5 +1,5 @@
 # **MutEnricher Quickstart Guide**
-#### Last updated: January 15, 2018
+#### Last updated: May 3, 2019
 
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#requirements-and-installation)
@@ -42,8 +42,9 @@ _Coding analysis_:
 _Non-coding analysis_:
 1. [prefix]_region_WAP_enrichments.txt
 2. [prefix]_hotspot.txt
-3. [prefix]_region_data.pkl
-4. [prefix].log
+3. [prefix]_region_WAP_hotspot_Fisher_enrichments.txt
+4. [prefix]_region_data.pkl
+5. [prefix].log
 
 ### Coding analysis examples:
 
