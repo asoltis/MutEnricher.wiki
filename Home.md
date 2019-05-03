@@ -1,7 +1,7 @@
 # MutEnricher
-**Version: 1.1.2**
+**Version: 1.1.3**
 
-**Date: February 12, 2019**
+**Date: March 25, 2019**
 
 ## **MutEnricher Description:**
 
