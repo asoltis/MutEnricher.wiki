@@ -380,7 +380,8 @@ Five output files are generated from a successful coding analysis run:
 Four output files are generated from a successful non-coding analysis run:
 1. [prefix]_region_WAP_enrichments.txt
 2. [prefix]_hotspot.txt
-3. [prefix]_region_data.pkl
-4. [prefix].log
+3. [prefix]_region_WAP_hotspot_Fisher_enrichments.txt
+4. [prefix]_region_data.pkl
+5. [prefix].log
 
-(1) contains the combined p-value results from the overall region significance analysis with the weighted average proximity (WAP) procedure. (2) contains the results of the region hotspot analysis. (3) is a python list object containing `Region` class objects from the non-coding analysis run, stored as a python pickle object. (4) is a log file containing run info, including set parameters, input files, etc.
+(1) contains the combined p-value results from the overall region significance analysis with the weighted average proximity (WAP) procedure. (2) contains the results of the region hotspot analysis. (3) Contains combined results from (1) and (2). (4) is a python list object containing `Region` class objects from the non-coding analysis run, stored as a python pickle object. (4) is a log file containing run info, including set parameters, input files, etc.
