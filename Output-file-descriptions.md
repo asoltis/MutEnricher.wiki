@@ -1,6 +1,6 @@
 # MutEnricher Output File Descriptions
 
-#### Last updated: January 15, 2018
+#### Last updated: May 3, 2019
 
 **Contents:**
 * [Coding analysis output files](https://github.com/asoltis/MutEnricher/wiki/Output-file-descriptions#coding-analysis-output-files)
@@ -143,7 +143,30 @@ This text file contains the results of the hotspot enrichment procedure using ne
 13. `mutation_counts`: Semi-colon-separated list of genomic positions with base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
 14. `samples`: Semi-colon-separated list of sample IDs containing somatic mutations in hotspot.
 
-#### 3. [prefix]_region_data.pkl
+#### 3. [prefix]_region_WAP_hotspot_Fisher_enrichments.txt
+
+This text file contains combined significance results for the overall regional (1 above) and candidate hotspots (if found, 2 above) using Fisher's method. 
+
+**_Columns:_**
+1. `Region`: Genomic coordinates of region (from input BED file).
+2. `region_name`: Name assigned to region (from 4th column of BED file if present; assigned internally otherwise).
+3. `num_mutations`: Total number of somatic mutations in region across samples.
+4. `length`: Length of region in basepairs. 
+5. `effective_length`: Length of region multiplied by number of samples.
+6. `bg_type`: String indicating method used to estimate region's background rate; one of `global,` `local,` or `clustered_regions.`
+7. `bg_prob`: Region background mutation rate used in negative binomial tests. 	
+8. `region_pval`: Raw p-value from negative binomial test of region.
+9. `WAP`: Statistic from weighted average proximity procedure performed on region.
+10. `WAP_pval`: Permutation p-value of WAP procedure.
+11. `hotspot_pvals`: Semi-colon-separated list of p-values associated with identified hotspots (NA if no hotspots found).
+12. `Fisher_pval`: Fisher combined p-value of values (8), (10), and (11).
+13. `Fisher_FDR`: Benjamini-Hochberg FDR-corrected Fisher p-value.
+14. `num_samples`: Number of samples possessing a somatic mutation in region.
+15. `position_counts`: Semi-colon-separated list of genomic positions containing somatic mutations along with counts; in format [position]_[count].	
+16. `mutation_counts`: Semi-colon-separated list of genomic positions with base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
+17. `samples`: Semi-colon-separated list of sample IDs containing somatic mutations in region.
+
+#### 4. [prefix]_region_data.pkl
 
 This is a python pickle object containing the mutation data and calculations used in the enrichment analysis. The file contains a python list of `Region` class variables, as defined in the non-coding analysis code. If users are interested in inspecting this information, this file can be loaded in python with:
 
@@ -169,6 +192,6 @@ reg = regions[index]
 
 The above code extracts the `Region` object for the defined region. The user can now observe internal information associated with this non-coding region.
 
-#### 4. [prefix].log
+#### 5. [prefix].log
 
 Text file containing run information, including MutEnricher version, input files, optional parameter values, and notes about the number of regions/hotspots tested. 
