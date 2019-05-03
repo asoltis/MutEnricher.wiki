@@ -1,5 +1,5 @@
 # **MutEnricher Tutorial**
-#### Last updated: February 12, 2019
+#### Last updated: May 3, 2019
 
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Tutorial#requirements-and-installation)
