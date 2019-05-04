@@ -263,6 +263,8 @@ annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz -
 
 **With MAF input, the default (global) and covariate clustering background methodologies are available. However, given that the local background method depends on the ability to scan regions in and outside the gene limits, this option is not as of now available with MAF input.**
 
+Additional details and suggestions for running on MAF input with covariate clustering as the background mutation rate method can be found [here](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-from-maf-input)
+
 NOTE: In some tests, the p-value distributions resulting from analyses with MAF input can be highly conservative when using the covariate clustering background rate method. Users may wish to try the global background method if this is encountered. Alternatively, users can adjust the mutations considered in the background to only silent mutations with the `--bg-vars-type` flag (i.e. `--bg-vars-type silent`). This latter option will produce less conservative p-values, though they may now be too optimistic. Users can run several versions of the analysis and select the most appropriate for the problem at hand.
 
 ### _Non-coding analysis_:
@@ -335,7 +337,7 @@ The below options apply to both coding and non-coding analysis methods.
     * Provide a simple text file of gene IDs/symbols to which the coding analysis should be restricted. For instance, this could be a list of genes believed to be expressed in the particular tumor type. Useful for avoiding analysis of non- or lowly-expressed genes, reducing problem size, and reducing multiple hypothesis testing burden. 
 
 **_Covariate clustering:_**
-* `--min-rclust-size`
+* `--min-clust-size` (coding analysis) or `--min-rclust-size` (noncoding)
     * During covariate clustering, features grouped together are used for background estimation. In some cases, singletons or very small clusters can be generated. In such cases, a local background can be calculated to better estimate this value for features that are more or less “distinct.” This option takes an integer value and tells the programs to calculate a local background for all features belonging to a cluster with fewer than this many members.  
 * `--ap-iters`
     * This parameter controls the maximum number of affinity propagation iterations. Iterations continue until convergence is attained or after this many iterations are run. In cases where the clustering does not converge, the program will automatically re-run the algorithm with a slightly perturbed value for the self-similarity paramter. This value can be set higher to run more iterations, but is not necessarily recommended (default is 1000). 
