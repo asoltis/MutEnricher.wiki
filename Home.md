@@ -25,7 +25,7 @@ Beyond the basic standard Python library, several easily accessible Python packa
 * [NumPy](http://www.numpy.org/)
 * [SciPy](https://scipy.org/) 
 * [Cython](http://docs.cython.org/en/latest/src/quickstart/install.html)
-* [cyvcf2](http://brentp.github.io/cyvcf2/) 
+* [cyvcf2](https://github.com/brentp/cyvcf2) 
 * [pysam](http://pysam.readthedocs.io/en/latest/) (>=0.8.1, tested with >= 0.10.0) 
 
 The easiest way to obtain these additional packages is to use the Python package manager pip. Python versions >= 2.7.9 include pip by default; otherwise, this package can be installed separately on your system (https://pip.pypa.io/en/stable/installing/). 
