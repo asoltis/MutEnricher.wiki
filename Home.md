@@ -15,4 +15,4 @@ See [MutEnricher methods page](https://github.com/asoltis/MutEnricher/wiki/MutEn
 2. [Tutorial](https://github.com/asoltis/MutEnricher/wiki/Tutorial)
 
 ## **Requirements and Installation:**
-
+See [installation page[(https://github.com/asoltis/MutEnricher/wiki/Installation).
