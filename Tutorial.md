@@ -18,7 +18,7 @@
 
 ## **Requirements and Installation:**
 
-See [installation guide](https://github.com/asoltis/MutEnricher/wiki#requirements-and-installation) on main page.
+See [installation guide](https://github.com/asoltis/MutEnricher/wiki/Installation).
 
 ## Introduction
 
