@@ -4,7 +4,7 @@ This software has been explicitly tested with Python 2.7, specifically versions 
 
 #### _Installing Python_
 
-If not already configured on you system, we recommend installing Python with the [Anaconda distribution](https://www.anaconda.com/distribution/) for your system. This should cleanly install the Python environment, related tools, and the majority of the required packages necessary for running this code. Depending on your operating system configuration, additional programs may need to be installed manually, including [OpenSSL](https://www.openssl.org/) and libssl and libcrypto.
+If not already configured on you system, we recommend installing Python with the [Anaconda distribution](https://www.anaconda.com/distribution/) for your system. This should cleanly install the Python environment, related tools, and the majority of the required packages necessary for running this code. Depending on your operating system configuration, additional programs may need to be installed manually, including [OpenSSL](https://www.openssl.org/), libssl, and libcrypto.
 
 #### _Required python packages_
 
@@ -16,7 +16,9 @@ Beyond the basic standard Python library, several easily accessible Python packa
 * [cyvcf2](https://github.com/brentp/cyvcf2) 
 * [pysam](http://pysam.readthedocs.io/en/latest/) (>=0.8.1, tested with >= 0.10.0) 
 
-The easiest way to obtain these additional packages is to use the Python package manager pip. Python versions >= 2.7.9 include pip by default; otherwise, this package can be installed separately on your system (https://pip.pypa.io/en/stable/installing/). 
+The easiest way to obtain these additional packages is to use the Python package manager pip. Python versions >= 2.7.9 should include pip by default; otherwise, this package can be installed separately on your system (https://pip.pypa.io/en/stable/installing/). If Python was installed with Anaconda, pip should also be available and only pysam and cyvcf2 should need to be installed as extra packages. 
+
+##### _Note on cyvcf2 installation_
 
 ### **Installation:**
 
