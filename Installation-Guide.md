@@ -1,6 +1,12 @@
 ### Python and packages:
 
-This software has been explicitly tested with Python versions 2.7.12 and 2.7.13, though compatibility with versions >= 2.7 is expected. Compatibility with Python versions > 3 has not been examined, but may be considered for future releases. Compatibility with versions < 2.7 is likely possible, though untested. The library [argparse](https://pypi.python.org/pypi/argparse), which is part of the standard Python library for versions >= 2.7, must be installed (in addition to the modules described below) if attempting use with versions < 2.7. Other packages and/or updates may also be necessary when running with older versions.
+This software has been explicitly tested with Python 2.7, specifically versions 2.7.12 and greater, on Red Hat >=6, Ubuntu 16 LTS, and macOS Sierra. Compatibility with Python 3 will be possible in a future release. Compatibility with Python versions < 2.7 is likely possible, though untested. The library [argparse](https://pypi.python.org/pypi/argparse), which is part of the standard Python library for versions >= 2.7, must be installed (in addition to the modules described below) if attempting use with versions < 2.7. Other packages and/or updates may also be necessary when running with older versions.
+
+#### _Installing Python_
+
+If not already configured on you system, we recommend installing Python with the [Anaconda distribution](https://www.anaconda.com/distribution/) for your system. This should cleanly install the Python environment, related tools, and the majority of the required packages necessary for running this code. Depending on your operating system configuration, additional programs may need to be installed manually, including [OpenSSL](https://www.openssl.org/) and libssl and libcrypto.
+
+#### _Required python packages_
 
 Beyond the basic standard Python library, several easily accessible Python packages must be installed (if not already present) for successful execution (some version restrictions noted):
 
