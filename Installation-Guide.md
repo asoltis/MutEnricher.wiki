@@ -48,6 +48,3 @@ We provide additional utilities (in the `utilities` sub-directory) that can be u
 
 These scripts use the same input gene/region files (GTF or BED files, more on these later) to calculate sequence (and other) covariates for the genes/regions considered in the analyses. Further usage instructions for these optional scripts are described in more detail in the quickstart guide and tutorial.
 
-#### _Additional suggested external command-line utilities_:
-
-We recommend that users install the HTSlib utilities bcftools, bgzip, and tabix (see http://www.htslib.org/download/). These tools are extremely useful for interfacing with and manipulating variant call format (VCF) files. 
