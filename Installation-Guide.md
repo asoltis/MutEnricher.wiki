@@ -20,6 +20,8 @@ The easiest way to obtain these additional packages is to use the Python package
 
 ##### _Note on cyvcf2 installation_
 
+If the cyvcf2 package does not install cleanly with pip on your system, you may need to ensure the OpenSSL, libssl, and libcrypto are appropriately installed/available on your system. Please see the [cyvcf2 installation page](https://github.com/brentp/cyvcf2#installation) for further information and instructions.
+
 ### **Installation:**
 
 #### _Install required python packages_:
