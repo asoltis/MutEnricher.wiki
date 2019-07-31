@@ -146,7 +146,7 @@ The general run scheme for non-coding analysis is similar to that of coding. A m
 
 ```bash
 python ../mutEnricher.py noncoding 
-annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_files.txt 
 -o test_out_noncoding 
 --prefix test_global
 ```
@@ -189,7 +189,7 @@ Again, some significant sub-regions (“hotspots”) within the _TERT_ promoter 
 
 ```bash
 python ../mutEnricher.py noncoding 
-annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_files.txt 
 -o test_out_noncoding 
 --use-local 
 --prefix test_local
@@ -199,9 +199,9 @@ annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_
 
 ```bash
 python ../mutEnricher.py noncoding 
-annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_files.txt 
 -o test_out_noncoding 
---precomputed-covars precomputed_apcluster/noncoding.ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY/apcluster_regions 
+--precomputed-covars precomputed_apcluster/noncoding.ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY/apcluster_regions 
 --prefix test_precompAP 
 ```
 
@@ -212,10 +212,10 @@ The default behavior is to split the analysis by chromosome. This is generally u
 
 ```bash
 python ../mutEnricher.py noncoding 
-annotation_files/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.bed vcf_files.txt 
+annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_files.txt 
 -o test_out_noncoding 
--c covariates/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.covariates.txt 
--w covariates/ucsc.refFlat.20170829.promoters_up1kb_down200.no_chrMY.covariate_weights.txt 
+-c covariates/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.covariates.txt 
+-w covariates/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.covariate_weights.txt 
 --prefix test_APclust 
 -p 10
 ```
