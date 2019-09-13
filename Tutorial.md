@@ -9,6 +9,7 @@
     * [Genes and non-coding regions](https://github.com/asoltis/MutEnricher/wiki/Tutorial#genes-and-non-coding-regions)
     * [Covariate and covariate weight files](https://github.com/asoltis/MutEnricher/wiki/Tutorial#covariate-and-covariate-weight-files)
 * [Run Options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#run-options)
+    * [Statistical testing type](https://github.com/asoltis/MutEnricher/wiki/Tutorial#statistical-testing-type)
     * [Coding analysis](https://github.com/asoltis/MutEnricher/wiki/Tutorial#coding-analysis)
     * [Non-coding analysis](https://github.com/asoltis/MutEnricher/wiki/Tutorial#non-coding-analysis)
     * [Other run options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#other-run-options)
@@ -167,6 +168,14 @@ Example covariate and covariate weights files are included in the `example_data/
 ## Run Options
 
 After all desired input files are prepared, the user is now ready to execute either the coding analysis portion of the package or the non-coding portion. Throughout the remaining tutorial, we refer to run protocols using the example files in the `example_data` sub-directory. We assume the working directory for the analysis is from this directory. 
+
+### Statistical testing type
+MutEnricher now allows users to choose between two methods for statistical testing using the ```--stat-type``` option (see [methods page](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods)). The two options are:
+
+1. ```nmutations``` (default). This option uses the negative binomial test to compute the significance of mutation counts within genes/regions. 
+2. ```nsamples```. This options uses the binomial test to compute the significance of the number of samples containing somatic mutations.
+
+The default negative binomial testing option is used in the following examples in this tutorial.
 
 ### _Coding analysis_
 The most basic coding analysis run can be executed with:
