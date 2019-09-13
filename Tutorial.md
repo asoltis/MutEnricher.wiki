@@ -327,6 +327,10 @@ A few subtle differences when running with covariate clustering:
 ### _Other run options_
 The below options apply to both coding and non-coding analysis methods.
 
+**_Statistical testing type:_**
+* `--stat-type`
+    * This option can be set to either `nmutations` (default), which uses the negative binomial testing strategy on the number of somatic mutations found in the feature of interest, or `nsamples`, which implements the binomial test to compute the significance of the number of samples containing somatic mutations in the features. 
+
 **_Mutations used in background calculations:_**
 * `--bg-vars-type` 
     * Option to control definition of “background.” Options are `all`, which instructs MutEnricher to consider both silent and non-silent mutations during its background estimation procedures (the default). Alternatively, users can adjust this definition by using the `silent` option with this flag, which instructs MutEnricher to only consider silent mutations in the background calculations. 
