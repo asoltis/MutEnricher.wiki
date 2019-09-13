@@ -175,7 +175,7 @@ MutEnricher now allows users to choose between two methods for statistical testi
 1. ```nmutations``` (default). This option uses the negative binomial test to compute the significance of mutation counts within genes/regions. 
 2. ```nsamples```. This options uses the binomial test to compute the significance of the number of samples containing somatic mutations.
 
-The default negative binomial testing option is used in the following examples in this tutorial.
+The default negative binomial testing option is used for the majority of the examples in this tutorial.
 
 ### _Coding analysis_
 The most basic coding analysis run can be executed with:
