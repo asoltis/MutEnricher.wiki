@@ -1,10 +1,11 @@
 # **MutEnricher Quickstart Guide**
-#### Last updated: May 3, 2019
+#### Last updated: September 13, 2019
 
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#requirements-and-installation)
 * [Required inputs](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#required-inputs)
 * [Output files](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#output-files)
+* [Statistical testing type](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#statistical-testing-type)
 * [Coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-examples)
 * [Non-coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#non-coding-analysis-examples)
 * [Coding analysis from MAF input](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-from-maf-input)
@@ -45,6 +46,14 @@ _Non-coding analysis_:
 3. [prefix]_region_WAP_hotspot_Fisher_enrichments.txt
 4. [prefix]_region_data.pkl
 5. [prefix].log
+
+### Statistical testing type
+MutEnricher now allows users to choose between two methods for statistical testing using the ```--stat-type``` option (see [methods page](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods)). The two options are:
+
+1. ```nmutations``` (default). This option uses the negative binomial test to compute the significance of mutation counts within genes/regions. 
+2. ```nsamples```. This options uses the binomial test to compute the significance of the number of samples containing somatic mutations.
+
+In the below examples the default method is used.
 
 ### Coding analysis examples:
 
