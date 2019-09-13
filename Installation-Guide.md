@@ -1,6 +1,6 @@
 ### Python and packages:
 
-This software has been explicitly tested with Python 2.7, specifically versions 2.7.12 and greater, on Red Hat >=6, Ubuntu 16 LTS, and macOS Sierra. Compatibility with Python 3 will be possible in a future release. Compatibility with Python versions < 2.7 is likely possible, though untested. The library [argparse](https://pypi.python.org/pypi/argparse), which is part of the standard Python library for versions >= 2.7, must be installed (in addition to the modules described below) if attempting use with versions < 2.7. Other packages and/or updates may also be necessary when running with older versions.
+This software has been explicitly tested with Python 2.7 (versions 2.7.12 and greater) and Python 3.7 (versions 3.7.3) on Red Hat >=6, Ubuntu 16 LTS, and macOS Sierra. Compatibility with Python versions < 2.7 is likely possible, though untested. The library [argparse](https://pypi.python.org/pypi/argparse), which is part of the standard Python library for versions >= 2.7, must be installed (in addition to the modules described below) if attempting use with versions < 2.7. Other packages and/or updates may also be necessary when running with older versions. 
 
 #### _Installing Python_
 
