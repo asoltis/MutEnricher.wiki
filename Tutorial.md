@@ -299,7 +299,7 @@ annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_
 
 Overall, there are fewer options associated with the non-coding analysis. However, those that are present follow the same structure as in the coding analysis. All background options available for the coding analysis are available here. 
 
-_Non-coding analysis run with "local" background method:_
+**_Non-coding analysis run with "local" background method:_**
 
 ```bash
 python ../mutEnricher.py noncoding 
@@ -309,7 +309,7 @@ annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_
 --prefix test_local
 ```
 
-_Non-coding analysis run with covariate clustering enabled (through pre-computed clusters):_
+**_Non-coding analysis run with covariate clustering enabled (through pre-computed clusters):_**
 
 ```bash
 python ../mutEnricher.py noncoding 
@@ -319,7 +319,7 @@ annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_
 --prefix test_precompAP
 ```
 
-_Non-coding analysis run with covariate clustering enabled (enable affinity propagation):_
+**_Non-coding analysis run with covariate clustering enabled (enable affinity propagation):_**
 
 ```
 python ../mutEnricher.py noncoding 
@@ -335,7 +335,7 @@ A few subtle differences when running with covariate clustering:
 * The default behavior is to split the analysis by chromosome. This reduces the problem size and takes advantage of parallelization. This is generally useful, if not necessary, as the  potential space of non-coding regions is much greater than that of coding genes, depending on how the user defines such features. 
 * If using pre-computed covariates, the run procedure is the same as for coding analysis. Be sure to point to the correct clustering output directory (`/path/to/apcluster_regions`) as before. 
 
-_Non-coding analysis run with the combined covariate clustering plus local background method enabled:_
+**_Non-coding analysis run with the combined covariate clustering plus local background method enabled:_**
 
 ```
 python ../mutEnricher.py noncoding 
