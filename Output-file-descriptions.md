@@ -182,7 +182,18 @@ This text file contains combined significance results for the overall regional (
 This is a python pickle object containing the mutation data and calculations used in the enrichment analysis. The file contains a python list of `Region` class variables, as defined in the non-coding analysis code. If users are interested in inspecting this information, this file can be loaded in python with:
 
 ```bash
+# In Python 2
 import sys, os, cPickle
+sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
+sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
+
+regions = cPickle.load(open('/path/to/output/example_region_data.pkl')) # Load region data pickle file
+```
+
+```bash
+# In Python 3
+import sys, os
+import _pickle as cPickle
 sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
 sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
 
