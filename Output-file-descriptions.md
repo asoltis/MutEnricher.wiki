@@ -187,7 +187,7 @@ import sys, os, cPickle
 sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
 sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
 
-regions = cPickle.load(open('/path/to/output/example_region_data.pkl')) # Load region data pickle file
+regions = cPickle.load(open('/path/to/output/example_region_data.pkl','rb')) # Load region data pickle file
 ```
 
 ```bash
@@ -197,7 +197,7 @@ import _pickle as cPickle
 sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
 sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
 
-regions = cPickle.load(open('/path/to/output/example_region_data.pkl')) # Load region data pickle file
+regions = cPickle.load(open('/path/to/output/example_region_data.pkl','rb')) # Load region data pickle file
 ```
 
 If a user would like to find information for a particular region, this information then can be obtained as so:
