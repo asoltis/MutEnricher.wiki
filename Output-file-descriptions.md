@@ -41,7 +41,7 @@ This text file contains the results of the hotspot enrichment procedure.
 6. `bg_type`: String indicating method used to estimate gene's background rate; one of `global,` `local,` or `clustered_regions.`	
 7. `bg_prob`: Background mutation rate used in negative binomial test for hotspot.
 8. `pval`: Raw p-value of negative binomial test for hotspot.
-9. `BH_qval`: Benjamini-Hochberg FDR-corrected p-value for hotspot.
+9. `FDR_BH`: Benjamini-Hochberg FDR-corrected p-value for hotspot.
 10. `num_samples`: Number of samples possessing a non-silent somatic mutation in hotspot window.
 11. `position_counts`: Semi-colon-separated list of genomic positions in hotspot containing non-silent mutations, including counts; in format [position]_[count].	
 12. `mutation_counts`: Semi-colon-separated list of genomic positions in hotspot, including base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
@@ -148,7 +148,7 @@ This text file contains the results of the hotspot enrichment procedure using ne
 7. `bg_type`: String indicating method used to estimate region's background rate; one of `global,` `local,` or `clustered_regions.`
 8. `bg_prob`: Hotspot background mutation rate used in negative binomial tests. 	
 9. `pval`: Raw p-value of negative binomial test for hotspot.
-10. `BH_qval`: Benjamini-Hochberg FDR-corrected p-value for hotspot.
+10. `FDR_BH`: Benjamini-Hochberg FDR-corrected p-value for hotspot.
 11. `num_samples`: Number of samples possessing a somatic mutation in hotspot.
 12. `position_counts`: Semi-colon-separated list of genomic positions containing somatic mutations along with counts; in format [position]_[count].	
 13. `mutation_counts`: Semi-colon-separated list of genomic positions with base alterations and counts; in format [position] _ [reference base(s)] _ [alternate base(s)] _ [count].
