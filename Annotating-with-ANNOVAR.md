@@ -11,7 +11,7 @@ Download and install ANNOVAR from the [ANNOVAR download and instructions page](h
 #### 2. Prepare somatic VCF(s) for annotation
 ANNOVAR can run on VCF files directly with the `-vcfinput` flag; however, we have encountered errors when attempting to run on VCFs without the genotype (i.e. GT) field set (which may not be set in somatic VCFs depending on the program). A workaround for this is to modify somatic VCFs to include only the first 8 columns, e.g.:
 
-```
+```bash
 # With bcftools
 bcftools view somatic.vcf.gz | cut -f1-8 | bcftools view -Oz > somatic.cut.vcf.gz
 bcftools index -t somatic.cut.vcf.gz
