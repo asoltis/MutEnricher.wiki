@@ -64,7 +64,7 @@ In another example:
 
 Here, the variant occurs adjacent to an exon boundary and potentially modulates gene splicing. This information is contained in the `Func.refGene` field. 
 
-Users can define what terms are considered non-silent in a few ways using the `--anno-type` option. If using somatic VCFs generated and annotated by Illumina pipelines (e.g. annotated by the Illumina annotation engine), users can use pre-defined terms by setting this option to `illumina` (this is the set default). Alternatively, if VCFs are annotated with ANNOVAR using RefGene data, pre-defined terms can be accessed by setting this option to `annovar`. Alternatively, users can provide a tab-delimited text file containing these terms with this same option (e.g. `--anno-type=/path/to/nonsilent_terms.txt`). An example of such a file is:
+Users can define what terms are considered non-silent in a few ways using the `--anno-type` option. If VCFs are annotated with ANNOVAR, pre-defined terms can be accessed by setting this option to either `annovar-refGene` (default `--anno-type` setting), `annovar-knownGene`, or `annovar-ensGene` for refGene, knownGene, or Ensemble gene models, respectively. If using somatic VCFs generated and annotated by Illumina pipelines (e.g. annotated by the Illumina annotation engine), users can use pre-defined terms by setting this option to `illumina`. Alternatively, users can provide a tab-delimited text file containing these terms with this same option (e.g. `--anno-type=/path/to/nonsilent_terms.txt`). An example of such a file is:
 
 ```
 Gene    Gene.refGene    x
@@ -194,7 +194,7 @@ annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt
 --prefix my_analysis
 ```
 
-**The default run options here tell the code to consider only global gene background frequencies when performing enrichment analyses.** Also, the code expects non-silent annotations in the default format, which is currently set to `illumina` for this variant caller. To run with a different set of annotation terms relevant to your data:
+**The default run options here tell the code to consider only global gene background frequencies when performing enrichment analyses.** Also, the code expects non-silent annotations in the default format, which is currently set to `annovar-refGene`. To run with a different set of annotation terms relevant to your data:
 
 ```bash
 python ../mutEnricher.py coding 
