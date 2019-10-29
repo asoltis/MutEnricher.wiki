@@ -148,7 +148,7 @@ annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt
 
 Note in the above execution the number of processors is set to a larger value (i.e. `-p 10`) to run parallel operations.
 
-#### _Run with combined covariate clustering and local background method 
+#### _Run with combined covariate clustering and local background method_
 As of MutEnricher version 1.3.0, a combined covariate clustering with local background rate method is available for WGS data. When enabled, per-sample and per-feature background rates are computed from covariate cluster members as above, though a wider local background around each feature is scanned to determine the background rate (using the local background procedure methods here). To enable this method, run with the covariate clustering method inputs along with the `--use-local` flag:
 
 ```bash
@@ -178,13 +178,13 @@ To view the top recurrently mutated non-coding regions:
 `cat test_global_region_WAP_enrichments.txt | cut -f2,3,12 | head`
 ```
 region_name     num_mutations   FDR_BH
-TERT    38      2.68e-55
-TP53_2,TP53_3   23      3.75e-25
-ZSCAN5A_2,ZSCAN5A_1,ZSCAN5A_3   3       0.0251
-LY6G6D  5       0.259
-AGPAT3_2        4       0.262
-ZFP92   5       0.271
-PHACTR4_1       5       0.478
+TERT    38      9.08e-59
+TP53_2,TP53_3   23      2.51e-29
+ZSCAN5A_2,ZSCAN5A_1,ZSCAN5A_3   3       0.0245
+LY6G6D  5       0.238
+AGPAT3_2        4       0.248
+ZFP92   5       0.248
+PHACTR4_1       5       0.453
 SDC3    5       0.478
 CYP4X1_2        3       0.478
 ```
@@ -195,14 +195,14 @@ Sample output from “hotspot” analysis:
 
 `cat test_global_hotspot.txt | cut -f1,3,10 | head`
 ```
-Hotpsot region_name     BH_qval
+Hotpsot region_name     FDR_BH
 chr17:7578555-7578555   TP53_2,TP53_3   2.72e-108
-chr5:1295773-1296014    TERT    2.22e-29
-chr5:1295124-1295288    TERT    1.1e-26
-chr5:1295461-1295611    TERT    6.24e-15
-chr19:56827049-56827058 ZSCAN5A_2,ZSCAN5A_1,ZSCAN5A_3   2.01e-09
-chr5:1295688-1295698    TERT    2.01e-09
-chr6:46049504-46049566  CLIC5_2 3.5e-07
+chr5:1295773-1296014    TERT    8.62e-30
+chr5:1295124-1295288    TERT    5.56e-27
+chr5:1295461-1295611    TERT    5.04e-15
+chr19:56827049-56827058 ZSCAN5A_2,ZSCAN5A_1,ZSCAN5A_3   1.95e-09
+chr5:1295688-1295698    TERT    1.95e-09
+chr6:46049504-46049566  CLIC5_2 3.4e-07
 ```
 
 Again, some significant sub-regions (“hotspots”) within the _TERT_ promoter show up as significant. 
@@ -241,6 +241,20 @@ annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_
 --prefix test_APclust 
 -p 10
 ```
+
+#### _Run with combined covariate clustering and local background method_
+As of MutEnricher version 1.3.0, a combined covariate clustering with local background rate method is available for WGS data. When enabled, per-sample and per-feature background rates are computed from covariate cluster members as above, though a wider local background around each feature is scanned to determine the background rate (using the local background procedure methods here). To enable this method, run with the covariate clustering method inputs along with the `--use-local` flag:
+
+```bash
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_files.txt 
+--precomputed-covars precomputed_apcluster/noncoding.ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY/apcluster_regions 
+--use-local
+-o test_out_noncoding_APclust_with_local 
+--prefix test_precompAP 
+```
+
+This method can be particularly useful for combating overly conservative p-values resulting from background estimates computed from short intervals. 
 
 ### Coding analysis from MAF input
 MutEnricher can also perform coding analysis from Mutation Annotation Format (MAF) input files ([specification](https://docs.gdc.cancer.gov/Data/File_Formats/MAF_Format/)). For example, the Broad Institute's GDAC Firehose database contains a wide array of somatic mutation data from various cancer studies in MAF format (see https://gdac.broadinstitute.org/). 
