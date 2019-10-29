@@ -1,5 +1,5 @@
 # **MutEnricher Quickstart Guide**
-#### Last updated: September 13, 2019
+#### Last updated: October 29, 2019
 
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#requirements-and-installation)
@@ -50,10 +50,10 @@ _Non-coding analysis_:
 ### Statistical testing type
 MutEnricher now allows users to choose between two methods for statistical testing using the ```--stat-type``` option (see [methods page](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods)). The two options are:
 
-1. ```nmutations``` (default). This option uses the negative binomial test to compute the significance of mutation counts within genes/regions. 
-2. ```nsamples```. This options uses the binomial test to compute the significance of the number of samples containing somatic mutations.
+2. ```nsamples``` (default, as of version 1.3.0). This options uses the binomial test to compute the significance of the number of samples containing somatic mutations.
+1. ```nmutations```. This option uses the negative binomial test to compute the significance of mutation counts within genes/regions. 
 
-The default negative binomial testing option is used in the below examples.
+The default binomial testing option is used in the below examples.
 
 ### Coding analysis examples:
 
@@ -73,9 +73,9 @@ To see the top significantly mutated gene results on the command line (overall g
 `cat test_global_gene_enrichments.txt | cut -f1,3,10 | head`
 ```
 Gene    num_nonsilent   FDR_BH
-TP53    93      8.32e-200
-KRAS    29      2.55e-54
-MYOF    7       0.274
+TP53    93      1.77e-231
+KRAS    29      2.86e-56
+MYOF    7       0.228
 RPS24   3       0.518
 SPG21   3       0.518
 CTSH    3       0.518
@@ -89,14 +89,14 @@ Checking the top genes from the combined overall gene and hotspot enrichments ou
 ```
 Gene    num_nonsilent   Fisher_FDR
 TP53    93      9.48e-305
-KRAS    29      7.92e-176
-MYOF    7       0.372
-RPS24   3       0.705
-CTSH    3       0.705
-SPG21   3       0.705
-ZBTB8OS 2       0.705
-DNAH3   8       0.705
-PCDHGA1 4       0.705
+KRAS    29      7e-186
+MYOF    7       0.228
+RPS24   3       0.518
+SPG21   3       0.518
+CTSH    3       0.518
+SSUH2   3       0.518
+GJC2    3       0.518
+PCDHGA1 4       0.518
 ```
 
 You can see the genes _TP53_ and _KRAS_ at the top of the list with very significant associated FDR-corrected p-values. These are expected from the example files. 
