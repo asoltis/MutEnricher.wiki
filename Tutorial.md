@@ -1,5 +1,5 @@
 # **MutEnricher Tutorial**
-#### Last updated: May 3, 2019
+#### Last updated: October 29, 2019
 
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Tutorial#requirements-and-installation)
@@ -172,10 +172,10 @@ After all desired input files are prepared, the user is now ready to execute eit
 ### Statistical testing type
 MutEnricher now allows users to choose between two methods for statistical testing using the ```--stat-type``` option (see [methods page](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods)). The two options are:
 
-1. ```nmutations``` (default). This option uses the negative binomial test to compute the significance of mutation counts within genes/regions. 
-2. ```nsamples```. This options uses the binomial test to compute the significance of the number of samples containing somatic mutations.
+1. ```nsamples``` (default as of version 1.3.0). This options uses the binomial test to compute the significance of the number of samples containing somatic mutations.
+2. ```nmutations```. This option uses the negative binomial test to compute the significance of mutation counts within genes/regions. 
 
-The default negative binomial testing option is used for the majority of the examples in this tutorial.
+The default binomial testing option is used for the majority of the examples in this tutorial.
 
 ### _Coding analysis_
 The most basic coding analysis run can be executed with:
@@ -329,7 +329,7 @@ The below options apply to both coding and non-coding analysis methods.
 
 **_Statistical testing type:_**
 * `--stat-type`
-    * This option can be set to either `nmutations` (default), which uses the negative binomial testing strategy on the number of somatic mutations found in the feature of interest, or `nsamples`, which implements the binomial test to compute the significance of the number of samples containing somatic mutations in the features. 
+    * This option can be set to either `nsamples` (default), which implements the binomial test to compute the significance of the number of samples containing somatic mutations in the features, or `nmutations`, which uses the negative binomial testing strategy on the number of somatic mutations found in the feature of interest.
 
 **_Mutations used in background calculations:_**
 * `--bg-vars-type` 
