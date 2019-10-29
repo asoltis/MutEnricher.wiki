@@ -335,6 +335,21 @@ A few subtle differences when running with covariate clustering:
 * The default behavior is to split the analysis by chromosome. This reduces the problem size and takes advantage of parallelization. This is generally useful, if not necessary, as the  potential space of non-coding regions is much greater than that of coding genes, depending on how the user defines such features. 
 * If using pre-computed covariates, the run procedure is the same as for coding analysis. Be sure to point to the correct clustering output directory (`/path/to/apcluster_regions`) as before. 
 
+_Non-coding analysis run with the combined covariate clustering plus local background method enabled:_
+
+```
+python ../mutEnricher.py noncoding 
+annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed vcf_files.txt 
+-o test_out_noncoding 
+-c covariates/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.covariates.txt 
+-w covariates/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.covariate_weights.txt 
+--use-local
+--prefix test_APclust_with_local
+-p 10
+```
+
+As of version 1.3.0, users can now run analyses with a combined covariate clustering plus local background method. This method can be particularly useful when running non-coding analyses on short regions, where background mutation rates estimated via the covariate clustering method may be overestimated and produce overly conservative results. In such cases, use of the local method (through `--use-local` alone) or this combined method can alleviate such issues. 
+
 ### _Other run options_
 The below options apply to both coding and non-coding analysis methods.
 
