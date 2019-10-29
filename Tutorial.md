@@ -6,7 +6,7 @@
 * [Introduction](https://github.com/asoltis/MutEnricher/wiki/Tutorial#introduction)
 * [Inputs](https://github.com/asoltis/MutEnricher/wiki/Tutorial#inputs)
     * [Somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations)
-    * [Genes and non-coding regions](https://github.com/asoltis/MutEnricher/wiki/Tutorial#genes-and-non-coding-regions)other
+    * [Genes and non-coding regions](https://github.com/asoltis/MutEnricher/wiki/Tutorial#genes-and-non-coding-regions)
     * [Covariate and covariate weight files](https://github.com/asoltis/MutEnricher/wiki/Tutorial#covariate-and-covariate-weight-files)
 * [Run Options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#run-options)
     * [Statistical testing type](https://github.com/asoltis/MutEnricher/wiki/Tutorial#statistical-testing-type)
