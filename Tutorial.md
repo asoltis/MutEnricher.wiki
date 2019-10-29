@@ -151,9 +151,9 @@ _Example covariate file generation runs_:
 
 The above will produce the same gene covariate information as above, but with additional columns for the information provided in the two additional tables `RNA_1.txt` and `RNA_2.txt`.
 
-`python get_gene_covariates.py /path/to/genes.gtf /path/to/genome.fa -t /path/to/RNA_1.txt --repliseq-fns /path/to/repliseq.txt`
+`python get_gene_covariates.py /path/to/genes.gtf /path/to/genome.fa -t /path/to/RNA_1.txt --interval-files /path/to/repliseq.txt`
 
-The above will produce the same gene covariate information as above, but with additional columns for the information provided in the table as well as the replication timing information from the file paths included in the text file. 
+The above will produce the same gene covariate information as above, but with additional columns for the information provided in the table as well as the replication timing information from the file paths included in the interval file paths text file. 
 
 In addition, this code can be parallelized across multiple processors with the `-p` or `--processors` option. For coding analysis, users can also restrict the list of genes to include in the output with the `-g` or `--gene-list` option. 
 
