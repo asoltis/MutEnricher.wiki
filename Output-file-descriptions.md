@@ -57,7 +57,7 @@ This text file contains combined significance results for the overall gene regio
 3. `num_nonsilent`: Total non-silent mutations in gene across samples.
 4. `num_bg`: Total silent mutations identified within gene coordinates in samples.
 5. `full_length`: Total gene length in basepairs (corresponding to (2)).	
-6. `coding_length': Total length of gene coding domains (e.g. sum of CDS regions in GTF).
+6. `coding_length`: Total length of gene coding domains (e.g. sum of CDS regions in GTF).
 7. `bg_type`: String indicating method used to estimate gene's background rate; one of `global,` `local,` or `clustered_regions.`	
 8. `bg_prob`: Gene background mutation rate used in negative binomial tests. 	
 9. `gene_pval`: Raw p-value of negative binomial test for gene.
