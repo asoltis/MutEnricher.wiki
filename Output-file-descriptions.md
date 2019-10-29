@@ -1,6 +1,6 @@
 # MutEnricher Output File Descriptions
 
-#### Last updated: May 3, 2019
+#### Last updated: October 29, 2019
 
 **Contents:**
 * [Coding analysis output files](https://github.com/asoltis/MutEnricher/wiki/Output-file-descriptions#coding-analysis-output-files)
