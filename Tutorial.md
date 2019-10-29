@@ -249,6 +249,17 @@ annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt
 
 When running coding analysis with covariate clustering, an output directory `apcluster_genes` will be created in the main output directory and houses the covariate information. This path can be supplied in subsequent runs. 
 
+**Users can also run with a combined covariate clustering plus local background method.** As of version 1.3.0, a "fourth" background rate option was implemented that combines the covariate clustering and local background methods. Here, per-sample and per-feature background rates are computed from covariate members as above, though a local background around each feature is now computed (as opposed to the direct rate in the gene window). To execute, set the `--use-local` option along with covariate information (i.e. via `-c/-w` or `--precomputed-covars`):
+
+```
+python ../mutEnricher.py coding 
+annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt 
+--anno-type nonsilent_terms.txt 
+-p 10 
+--precomputed-covars /path/to/apcluster_genes
+--use-local
+```
+
 **An additional feature of the coding analysis code is the ability to accept MAF format files.** Typically, such files are generated from experiments of somatic variation using whole exome sequencing. To supply a MAF file (e.g. `mutations.maf`), the user should use the `--maf` option and supply a place-holder character (e.g. -) for the VCF file list input:
 
 ```bash
