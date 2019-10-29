@@ -74,11 +74,22 @@ This text file contains combined significance results for the overall gene regio
 This is a python pickle object containing the mutation data and calculations used in the enrichment analysis. The file contains a python list of `Gene` class variables, as defined in the coding analysis code. If users are interested in inspecting this information, this file can be loaded in python with:
 
 ```bash
+# In Python 2
 import sys, os, cPickle
 sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
 sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
 
-genes = cPickle.load(open('/path/to/output/example_gene_data.pkl')) # Load gene data pickle file
+genes = cPickle.load(open('/path/to/output/example_gene_data.pkl','rb')) # Load gene data pickle file
+```
+
+```bash
+# In Python 3
+import sys, os
+import _pickle as cPickle
+sys.path.insert(0, '/MutEnricher/install/path/') # Make MutEnricher install path available
+sys.path.insert(0, '/MutEnricher/install/path/math_funcs/') # Add path to math functions as well
+
+genes = cPickle.load(open('/path/to/output/example_gene_data.pkl','rb')) # Load gene data pickle file
 ```
 
 If a user would like to find information for a particular gene, this information then can be obtained as so:
