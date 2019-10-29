@@ -6,7 +6,7 @@
 * [Introduction](https://github.com/asoltis/MutEnricher/wiki/Tutorial#introduction)
 * [Inputs](https://github.com/asoltis/MutEnricher/wiki/Tutorial#inputs)
     * [Somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations)
-    * [Genes and non-coding regions](https://github.com/asoltis/MutEnricher/wiki/Tutorial#genes-and-non-coding-regions)
+    * [Genes and non-coding regions](https://github.com/asoltis/MutEnricher/wiki/Tutorial#genes-and-non-coding-regions)other
     * [Covariate and covariate weight files](https://github.com/asoltis/MutEnricher/wiki/Tutorial#covariate-and-covariate-weight-files)
 * [Run Options](https://github.com/asoltis/MutEnricher/wiki/Tutorial#run-options)
     * [Statistical testing type](https://github.com/asoltis/MutEnricher/wiki/Tutorial#statistical-testing-type)
@@ -330,6 +330,10 @@ The below options apply to both coding and non-coding analysis methods.
 **_Statistical testing type:_**
 * `--stat-type`
     * This option can be set to either `nsamples` (default), which implements the binomial test to compute the significance of the number of samples containing somatic mutations in the features, or `nmutations`, which uses the negative binomial testing strategy on the number of somatic mutations found in the feature of interest.
+
+**_Non-silent terms (coding analysis only):_**
+* `--anno-type`
+    * Option to set terms for consideration of non-silent terms in somatic VCF files. Pre-sets are included for ANNOVAR annotations (`annovar-refGene`, `annovar-knownGene`, and `annovar-ensGene` for refGene, knownGene, and Ensemble gene annotations, respectively) as well as Illumina annotation engine annotations (`illumina`). Custom annotations can also be set with this option by supplying a tab-delimited text file - this procedure is described above in the [somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations) section. 
 
 **_Mutations used in background calculations:_**
 * `--bg-vars-type` 
