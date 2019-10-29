@@ -148,6 +148,19 @@ annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt
 
 Note in the above execution the number of processors is set to a larger value (i.e. `-p 10`) to run parallel operations.
 
+#### _Run with combined covariate clustering and local background method 
+As of MutEnricher version 1.3.0, a combined covariate clustering with local background rate method is available for WGS data. When enabled, per-sample and per-feature background rates are computed from covariate cluster members as above, though a wider local background around each feature is scanned to determine the background rate (using the local background procedure methods here). To enable this method, run with the covariate clustering method inputs along with the `--use-local` flag:
+
+```bash
+python ../mutEnricher.py coding 
+annotation_files/ucsc.refFlat.20170829.no_chrMY.gtf.gz vcf_files.txt 
+--precomputed-covars precomputed_apcluster/coding.ucsc.refFlat.20170829.no_chrMY/all_genes/apcluster_genes
+--use-local 
+--anno-type nonsilent_terms.txt 
+-o test_out_coding_with_local 
+--prefix test_precompAP_all_genes 
+```
+
 ### Non-coding analysis examples:
 The general run scheme for non-coding analysis is similar to that of coding. A major difference is the requirement of an input BED file with non-coding regions of interest (as opposed to a GTF of gene models for coding analysis). In addition, as the non-coding analysis does not require definitions for silent versus non-silent mutations, no flag or input file is required for such definitions here. 
 
