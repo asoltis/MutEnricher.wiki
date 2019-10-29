@@ -1,11 +1,11 @@
 # MutEnricher
-**Version: 1.2.0**
+**Version: 1.3.0**
 
-**Page last updated: September 13, 2019**
+**Page last updated: October 29, 2019**
 
 ## **MutEnricher Description:**
 
-MutEnricher is a computational toolset designed to perform somatic mutation enrichment analysis of both coding and non-coding regions from whole genome sequencing (WGS) data. MutEnricher contains two distinct modules for performing these analyses: coding and noncoding. Both modules use negative binomial tests to determine gene/region somatic mutation enrichment significance. Background mutation rates for each gene/region are determined via one of three distinct user-selected methods: global, local, or covariate clustered. 
+MutEnricher is a computational toolset designed to perform somatic mutation enrichment analysis of both coding and non-coding regions from whole genome sequencing (WGS) data. MutEnricher contains two distinct modules for performing these analyses: coding and noncoding. Background mutation rates for each gene/region are determined via one of three distinct user-selected methods: global, local, or covariate clustered. 
 
 ## **Requirements and Installation:**
 See [installation guide](https://github.com/asoltis/MutEnricher/wiki/Installation-Guide).
