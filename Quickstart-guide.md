@@ -7,6 +7,7 @@
 * [Output files](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#output-files)
 * [Statistical testing type](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#statistical-testing-type)
 * [Coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-examples)
+*    [Annotating mutations with ANNOVAR](https://github.com/asoltis/MutEnricher/wiki/Annotating-with-ANNOVAR)
 * [Non-coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#non-coding-analysis-examples)
 * [Coding analysis from MAF input](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-from-maf-input)
 
