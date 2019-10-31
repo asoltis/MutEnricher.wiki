@@ -7,7 +7,7 @@
 * [Output files](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#output-files)
 * [Statistical testing type](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#statistical-testing-type)
 * [Coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-examples)
-    * [Annotating mutations with ANNOVAR](https://github.com/asoltis/MutEnricher/wiki/Annotating-with-ANNOVAR)
+    * [Annotating mutations](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#annotations)
 * [Non-coding analysis examples](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#non-coding-analysis-examples)
 * [Coding analysis from MAF input](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide#coding-analysis-from-maf-input)
 
@@ -58,7 +58,7 @@ The default binomial testing option is used in the below examples.
 
 ### Coding analysis examples:
 
-#### _Annotations_:
+#### _Annotating mutations_:
 For coding gene analyses, gene-based annotations indicating non-silent somatic mutations are required. Several bioinformatic tools can provide such annoations - we provide a tutorial for how this can be done with the popular ANNOVAR tool [here](https://github.com/asoltis/MutEnricher/wiki/Annotating-with-ANNOVAR).
 
 #### _Basic run using default “global” background mutation frequency calculation method:_
