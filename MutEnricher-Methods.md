@@ -8,7 +8,6 @@
     * [Covariate clustered](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#covariate-clustered)
     * [Covariate clustered + local](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#covariate-clustered-plus-local)
 * [Statistical testing](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#statistical-testing)
-* [Additional procedures](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#additional-procedures)
 
 ## Introduction
 This section describes the basic analytical methods implemented in MutEnricher for performing coding and non-coding somatic mutation enrichment assessments. For technical run details and examples, see the [quickstart guide](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide) or the more extensive [tutorial](https://github.com/asoltis/MutEnricher/wiki/Tutorial).
@@ -64,5 +63,3 @@ _NB p-value = Ip(k, x - k + 1)_.
 In _coding analyses_, _k_ is the total number of non-silent somatic mutations observed from all samples in the gene, _x_ is the gene's _coding length_ multiplied by the total number of samples, and _p_ is the background mutation rate for the gene. In _non-coding analyses_, _k_ is the total number of somatic mutations found within the region's boundary, _x_ is the region's total length multiplied by the number of samples queried, and _p_ is the region's background mutation rate. Internally, the above function is computed with the [`betainc` function in SciPy](https://docs.scipy.org/doc/scipy-0.15.1/reference/generated/scipy.special.betainc.html) with parameters _k_, _x - k + 1_, and _p_. 
 
 **MutEnricher reports overall feature and "hotspot" p-values for genes and regions**. Overall feature (or burden) p-values are determined as described above. For hotspots, MutEnricher progressively aggregates somatic mutations within close proximity of one another (e.g. 50 bp, a user-defined parameter) and tests these focal regions separately using either the binomial distribution or negative binomial distribution. In _coding analyses_, candidate hotspots are determined from neighboring mutations within exons; in _non-coding_ analyses, candidate hotspots are found within the full region. Note that a given gene/region can have more than one candidate hotspots that is tested. 
-
-## Additional procedures
