@@ -6,6 +6,7 @@
     * [Global](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#global)
     * [Local](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#local)
     * [Covariate clustered](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#covariate-clustered)
+    * [Covariate clustered + local](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#covariate-clustered-plus-local)
 * [Statistical testing](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#statistical-testing)
 * [Additional procedures](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#additional-procedures)
 
