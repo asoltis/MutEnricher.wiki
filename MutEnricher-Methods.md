@@ -50,7 +50,7 @@ MutEnricher implements two statistical strategies for determining somatic mutati
 
 _pn = 1 - (1 - p)^L_
 
-In coding analyses, _n_ is the number of samples with at least one non-silent somatic mutation in a gene, while _n_ in non-coding analyses is the number of samples with any observed somatic mutation in a region. 
+In coding analyses, _n_ is the number of samples with at least one non-silent somatic mutation in a gene, while _n_ in non-coding analyses is the number of samples with any observed somatic mutation in a region. Binomial test p-values are computed with the [`binom_test` function in SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom_test.html) according to: `binom_test(n, N, pn, alternative = 'greater')`.
 
 Alternatively, MutEnricher can also use the [negative binomial distribution](https://en.wikipedia.org/wiki/Negative_binomial_distribution) to determine somatic mutation enrichment in genes and regions. Negative binomial p-values are computed with the [regularized incomplete beta function](https://en.wikipedia.org/wiki/Beta_function#Incomplete_beta_function) for each gene/region:
 
