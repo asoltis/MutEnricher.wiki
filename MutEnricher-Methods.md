@@ -20,6 +20,12 @@
 **Somatic mutations** for individual samples are provided with input somatic variant call format (VCF) files (see [Tutorial](https://github.com/asoltis/MutEnricher/wiki/Tutorial) or [Quickstart guide](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide) for exceptions). In _coding analyses_, somatic mutations are classified as either: 1) _non-silent_ if they reside in an annotated CDS and are protein altering, or if they are annotated to a splice site; and 2) _silent_ if they are not protein altering when residing in a CDS or if they are present in an intron (and not annotated as altering a splice site). No distinction between silent and non-silent is made during _non-coding analyses_. 
 
 ## Statistical testing
+MutEnricher implements two statistical strategies for determining somatic mutation enrichments. The first method (the default) uses the [binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution) to determine the significance of observing _n_ samples from _N_ total containing somatic mutations in a given feature of length _L_ with background probability _pn_; the background probability _pn_ is calculated from the estimated nucleotide mutation rate _p_ obtained from one of the available background calculation methods according to:
+
+_pn = 1 - (1 - p)^L_
+
+
+
 MutEnricher uses the [negative binomial distribution](https://en.wikipedia.org/wiki/Negative_binomial_distribution) to determine somatic mutation enrichment in genes and regions. Negative binomial p-values are computed with the [regularized incomplete beta function](https://en.wikipedia.org/wiki/Beta_function#Incomplete_beta_function) for each gene/region:
 
 _NB p-value = Ip(k, x - k + 1)_.
