@@ -8,6 +8,7 @@
     * [Covariate clustered](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#covariate-clustered)
     * [Covariate clustered + local](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#covariate-clustered-plus-local)
 * [Statistical testing](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#statistical-testing)
+* [Hotspot detection](https://github.com/asoltis/MutEnricher/wiki/MutEnricher-Methods#hotspot-detection)
 
 ## Introduction
 This section describes the basic analytical methods implemented in MutEnricher for performing coding and non-coding somatic mutation enrichment assessments. For technical run details and examples, see the [quickstart guide](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide) or the more extensive [tutorial](https://github.com/asoltis/MutEnricher/wiki/Tutorial).
