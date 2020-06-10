@@ -7,6 +7,9 @@ This page describes how to obtain and run MutEnricher as a Docker image. **Note 
 * [Running Docker image](https://github.com/asoltis/MutEnricher/wiki/Running-with-Docker#running-docker-image)
 
 ### Pulling from Docker Hub
+To pull a pre-built MutEnricher image from Docker hub, run:
+
+```docker pull asoltis/mutenricher```
 
 ### Building locally with Docker
 
