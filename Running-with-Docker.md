@@ -54,13 +54,13 @@ echo -e "/data/$VCF\t$name" >> test_vcf_paths.txt
 done
 
 ## Run MutEnricher with docker
-docker run -it --rm --name RUN \
--v /path/to/example_data:/data \ # mount the volume with your input data
--v $outdir/:/tmp \ # mount the output volume
-asoltis/mutenricher \
-python mutEnricher.py noncoding \
-/data/annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed \
-/data/test_vcf_paths.txt \
+docker run -it --rm --name RUN 
+-v /path/to/example_data:/data # mount the volume with your input data
+-v $outdir/:/tmp # mount the output volume
+asoltis/mutenricher
+python mutEnricher.py noncoding
+/data/annotation_files/ucsc.refFlat.20170829.promoters_up2kb_downUTR.no_chrMY.bed
+/data/test_vcf_paths.txt
 -o /tmp 
 --prefix noncoding_example_global_bg
 ```
