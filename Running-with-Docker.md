@@ -48,9 +48,9 @@ chmod 775 $outdir # make sure output directory is writable
 
 ## create VCF input files list with correct paths
 > test_vcf_paths.txt
-ls `pwd`/vcfs/*.vcf.gz | while read VCF; do
+ls vcfs/*.vcf.gz | while read VCF; do
 name=$(basename $VCF .vcf.gz)
-echo -e "$VCF\t$name" >> test_vcf_paths.txt
+echo -e "/data/$VCF\t$name" >> test_vcf_paths.txt
 done
 
 ## Run MutEnricher with docker
