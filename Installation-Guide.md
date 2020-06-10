@@ -1,8 +1,9 @@
 ## Running with Docker:
 
-MutEnricher is now available as a Docker image on [Docker Hub](https://hub.docker.com/repository/docker/asoltis/mutenricher). Please see the Running with Docker page for instructions and examples. 
+MutEnricher is now available as a Docker image on [Docker Hub](https://hub.docker.com/repository/docker/asoltis/mutenricher). Please see the [Running with Docker](https://hub.docker.com/repository/docker/asoltis/mutenricher) page for instructions and examples. 
 
 ## Installation
+The remainder of this page explains how to install MutEnricher on your system from the source code. 
 
 ### Python and packages:
 
