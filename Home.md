@@ -1,7 +1,7 @@
 # MutEnricher
 
-## MutEnricher manuscript
-**
+## Citation
+A software description of MutEnricher is now available in BMC Bioinformatics: https://rdcu.be/b51ka
 
 **Version: 1.3.0**
 
