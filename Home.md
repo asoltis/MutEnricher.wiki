@@ -1,4 +1,8 @@
 # MutEnricher
+
+## MutEnricher manuscript
+**
+
 **Version: 1.3.0**
 
 **Page last updated: October 29, 2019**
