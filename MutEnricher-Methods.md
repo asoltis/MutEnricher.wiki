@@ -13,6 +13,8 @@
 ## Introduction
 This section describes the basic analytical methods implemented in MutEnricher for performing coding and non-coding somatic mutation enrichment assessments. For technical run details and examples, see the [quickstart guide](https://github.com/asoltis/MutEnricher/wiki/Quickstart-guide) or the more extensive [tutorial](https://github.com/asoltis/MutEnricher/wiki/Tutorial).
 
+**Further analytical details are provided in the [MutEnricher manuscript](https://rdcu.be/b51ka).**
+
 ## Features and somatic mutations
 
 **_Genes_ are the features of interest for coding analyses.** Genes are defined by an input gene transfer format (GTF) file; annotated coding domain sequences (CDS) are used to define coding regions. A gene's _total length_ is defined as the distance from the beginning of its lowest position annotated exon (i.e. 5' most exon) to the end of its highest position annotated exon (i.e. 3' most exon), while a gene's _coding length_ is defined as the total number of positions annotated as CDS. All annotated gene isoforms possessing the same name are merged into a single composite gene, with CDS annotation taking precedence over untranslated region or intron. Any gene name/symbol annotated to multiple distinct locations in the genome (e.g. the same gene symbol annotated to two different chromosomes) are removed from the analysis. 
