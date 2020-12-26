@@ -1,6 +1,6 @@
 # MutEnricher
 
-**Version: 1.3.0**
+**Version: 1.3.1**
 
 **Page last updated: August 1, 2020**
 
