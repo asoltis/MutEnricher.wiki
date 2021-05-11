@@ -359,7 +359,7 @@ The below options apply to both coding and non-coding analysis methods.
 
 **_Non-silent terms (coding analysis only):_**
 * `--anno-type`
-    * Option to set terms for consideration of non-silent terms in somatic VCF files. Pre-sets are included for ANNOVAR annotations (`annovar-refGene`, `annovar-knownGene`, and `annovar-ensGene` for refGene, knownGene, and Ensemble gene annotations, respectively) as well as Illumina annotation engine annotations (`illumina`). Custom annotations can also be set with this option by supplying a tab-delimited text file - this procedure is described above in the [somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations) section. 
+    * Option to set terms for consideration of non-silent mutations in somatic VCF files. Pre-sets are included for ANNOVAR annotations (`annovar-refGene`, `annovar-knownGene`, and `annovar-ensGene` for refGene, knownGene, and Ensemble gene annotations, respectively), SnpEff annotations (`SnpEff` for parsing "ANN" INFO field), as well as Illumina annotation engine annotations (`illumina`). Custom annotations can also be set with this option by supplying a tab-delimited text file - this procedure is described above in the [somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations) section. 
 
 **_Mutations used in background calculations:_**
 * `--bg-vars-type` 
