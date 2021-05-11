@@ -59,7 +59,7 @@ The default binomial testing option is used in the below examples.
 ### Coding analysis examples:
 
 #### _Annotating mutations_:
-For coding gene analyses, gene-based annotations indicating non-silent somatic mutations are required. Several bioinformatic tools can provide such annoations - we provide a tutorial for how this can be done with the popular ANNOVAR tool [here](https://github.com/asoltis/MutEnricher/wiki/Annotating-with-ANNOVAR).
+For coding gene analyses, gene-based annotations indicating non-silent somatic mutations are required. Several bioinformatic tools can provide such annoations - we provide a tutorial for how this can be done with the popular ANNOVAR tool [here](https://github.com/asoltis/MutEnricher/wiki/Annotating-with-ANNOVAR). Pre-set options for several annotation tools are available through the `--anno-type` option: annovar-refgene, annovar-knownGene, or annovar-ensGene for ANNOVAR annotations; SnpEff for SnpEff annotations through the "ANN" field; 'illumina' for Illumina annotation engine annotations through the "CSQT" field. 
 
 #### _Basic run using default “global” background mutation frequency calculation method:_
 By default, MutEnricher uses the implemented global method to compute per-gene background mutation rates. A simple example execution is:
