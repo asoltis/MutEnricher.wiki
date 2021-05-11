@@ -1,8 +1,8 @@
 # MutEnricher
 
-**Version: 1.3.1**
+**Version: 1.3.2**
 
-**Page last updated: August 1, 2020**
+**Page last updated: May 11, 2021**
 
 ## Citation
 A software description of MutEnricher is now available in BMC Bioinformatics: https://rdcu.be/b51ka
