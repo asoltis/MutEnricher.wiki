@@ -1,5 +1,5 @@
 # **MutEnricher Tutorial**
-#### Last updated: October 29, 2019
+#### Last updated: June 15, 2021
 
 **Contents:**
 * [Requirements and Installation](https://github.com/asoltis/MutEnricher/wiki/Tutorial#requirements-and-installation)
@@ -64,7 +64,7 @@ In another example:
 
 Here, the variant occurs adjacent to an exon boundary and potentially modulates gene splicing. This information is contained in the `Func.refGene` field. **For annotating VCFs with ANNOVAR, see the [annotating with ANNOVAR](https://github.com/asoltis/MutEnricher/wiki/Annotating-with-ANNOVAR) page.**
 
-Users can define what terms are considered non-silent in a few ways using the `--anno-type` option. If VCFs are annotated with ANNOVAR, pre-defined terms can be accessed by setting this option to either `annovar-refGene` (default `--anno-type` setting), `annovar-knownGene`, or `annovar-ensGene` for refGene, knownGene, or Ensemble gene models, respectively. VCFs annotated with SnpEff can be parsed by setting this option to `SnpEff`, which will instruct MutEnricher to parse the "ANN" INFO fields of the input VCFs. If using somatic VCFs generated and annotated by Illumina pipelines (e.g. annotated by the Illumina annotation engine), users can use pre-defined terms by setting this option to `illumina` which will parse "CSQT" INFO fields. Alternatively, users can provide a tab-delimited text file containing these terms with this same option (e.g. `--anno-type=/path/to/nonsilent_terms.txt`). An example of such a file is:
+Users can define what terms are considered non-silent in a few ways using the `--anno-type` option. If VCFs are annotated with ANNOVAR, pre-defined terms can be accessed by setting this option to either `annovar-refGene` (default `--anno-type` setting), `annovar-knownGene`, or `annovar-ensGene` for refGene, knownGene, or Ensemble gene models, respectively. VCFs annotated with SnpEff can be parsed by setting this option to `SnpEff`, which will instruct MutEnricher to parse the "ANN" INFO fields of the input VCFs. VCFs annotated with VEP can be parsed by setting this option to `VEP`, which will parse the "CSQ" INFO fields of the input VCFs. If using somatic VCFs generated and annotated by Illumina pipelines (e.g. annotated by the Illumina annotation engine), users can use pre-defined terms by setting this option to `illumina` which will parse "CSQT" INFO fields. Alternatively, users can provide a tab-delimited text file containing these terms with this same option (e.g. `--anno-type=/path/to/nonsilent_terms.txt`). An example of such a file is:
 
 ```
 Gene    Gene.refGene    x
@@ -359,7 +359,7 @@ The below options apply to both coding and non-coding analysis methods.
 
 **_Non-silent terms (coding analysis only):_**
 * `--anno-type`
-    * Option to set terms for consideration of non-silent mutations in somatic VCF files. Pre-sets are included for ANNOVAR annotations (`annovar-refGene`, `annovar-knownGene`, and `annovar-ensGene` for refGene, knownGene, and Ensemble gene annotations, respectively), SnpEff annotations (`SnpEff` for parsing "ANN" INFO field), as well as Illumina annotation engine annotations (`illumina`). Custom annotations can also be set with this option by supplying a tab-delimited text file - this procedure is described above in the [somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations) section. 
+    * Option to set terms for consideration of non-silent mutations in somatic VCF files. Pre-sets are included for ANNOVAR annotations (`annovar-refGene`, `annovar-knownGene`, and `annovar-ensGene` for refGene, knownGene, and Ensemble gene annotations, respectively), SnpEff annotations (`SnpEff` for parsing "ANN" INFO field), VEP annotations (`VEP` for parsing "CSQ" INFO field), as well as Illumina annotation engine annotations (`illumina`). Custom annotations can also be set with this option by supplying a tab-delimited text file - this procedure is described above in the [somatic mutations and annotations](https://github.com/asoltis/MutEnricher/wiki/Tutorial#somatic-mutations-and-annotations) section. 
 
 **_Mutations used in background calculations:_**
 * `--bg-vars-type` 
